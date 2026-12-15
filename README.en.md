@@ -12,7 +12,7 @@ A free kit for keeping a copy of your files offline, on an external hard drive t
 
 Full guide and step-by-step instructions at **https://inematds.github.io/copia-fora-da-rede/guia/en/**
 
-🎬 [Kodak is bringing back microfilm. Hackers can’t reach this copy](https://www.youtube.com/watch?v=qdhqH1GnvIg)
+🎬 Short video: [Kodak is going back to microfilm, and your offline copy](https://www.youtube.com/watch?v=qdhqH1GnvIg)
 
 ## What’s in the kit
 

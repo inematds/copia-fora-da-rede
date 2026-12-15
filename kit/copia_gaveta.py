@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Simulação: {r['arquivos']} arquivos, {humano(r['bytes'])}, iriam para {r['copia']} "
                   f"(livre no HD: {humano(r['livre'])}).")
             return 0
-        print(f"Copiados {r['arquivos']} arquivos ({humano(r['bytes'])}) para {r['copia']}.")
+        print(f"Copiado(s) {r['arquivos']} arquivo(s) ({humano(r['bytes'])}) para {r['copia']}.")
         if r["bom"]:
             print(f"Conferência: {r['ok']} de {r['total']} abrem igual ao original.")
             print("Pronto. Agora ejete o HD com segurança, desconecte o cabo e guarde longe do computador.")
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if a.cmd == "conferir":
         r = conferir(a.pasta)
-        print(f"{r['ok']} de {r['total']} arquivos conferem.")
+        print(f"{r['ok']} de {r['total']} {'arquivo confere' if r['total'] == 1 else 'arquivos conferem'}.")
         for x in r["alterados"]:
             print(f"  diferente: {x}")
         for x in r["faltando"]:
@@ -199,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
     if not r["ultima"]:
         print("Nenhuma cópia boa registrada neste HD ainda.")
         return 1
-    print(f"{r['copias']} cópias boas. Última em {r['ultima']} ({r['dias']} dias atrás).")
+    print(f"{r['copias']} {'cópia boa' if r['copias'] == 1 else 'cópias boas'}. Última em {r['ultima']} ({r['dias']} dias atrás).")
     if r["atrasada"]:
         print(f"Passou de {a.dias} dias: está na hora de ligar o HD e fazer outra.")
         return 1

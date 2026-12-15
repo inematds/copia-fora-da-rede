@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copia fuera de la red — la idea del microfilme de Kodak aplicada a tus archivos</title>
+<meta name="description" content="Un ataque por internet puede borrar tus archivos si están en un equipo conectado. Haz una copia en un disco duro, comprueba que puedes abrir los archivos y guarda el disco desconectado en un cajón. Kit gratis.">
+<meta property="og:title" content="Copia fuera de la red: tus datos a salvo de un ataque por internet">
+<meta property="og:description" content="La idea del microfilme de Kodak, en un disco duro guardado en tu cajón. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/copia-fora-da-rede/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/copia-fora-da-rede/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/copia-fora-da-rede/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/copia-fora-da-rede/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cn-row{display:flex;align-items:stretch;gap:6px}
+.cn-bx{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--card);display:flex;flex-direction:column;gap:6px;text-align:center;transition:border-color .4s,background .4s}
+.cn-bx b{font:700 .8rem Sora,sans-serif}
+.cn-bx span{font:600 .74rem Inter,sans-serif;border-radius:999px;padding:.2em .5em}
+.cn-bx .ok{color:#0E6B55;background:#7CE0C622}
+body:not(.light) .cn-bx .ok{color:#7CE0C6}
+.cn-bx .bad{display:none;color:#fff;background:#d4473b}
+.cn-bx .bad.on{display:block}
+.cn-bx:has(.bad.on){border-color:#d4473b;background:#d4473b18}
+.cn-bx:has(.bad.on) .ok{display:none}
+.cn-bx .salvo{opacity:0;color:var(--tinta,#1a1206);background:var(--amb)}
+.cn-bx .salvo.on{opacity:1}
+.cn-fio{flex:0 0 14px;align-self:center;height:3px;background:var(--line)}
+.cn-fio.on{background:var(--amb)}
+.cn-cabo{flex:0 0 96px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;font:600 .72rem Sora,sans-serif}
+.cn-cabo .seta{color:var(--amb)}
+.cn-cabo .corte{color:var(--mut)}
+.cn-cabo .corte:not(.on){visibility:hidden}
+.cn-cabo .corte.on ~ .seta,.cn-cabo:has(.corte.on) .seta{text-decoration:line-through;opacity:.35}
+.cn-bx.hd .ok:not(.on){opacity:.15}
+.scan [data-at]{transition:opacity .4s}
+.cn-lig .cn-bx:not(.on),.cn-lig .cn-fio:not(.on){opacity:.3}
+.cn-alvo{margin:12px 0 0;font:700 .8rem Sora,sans-serif;color:#d4473b;opacity:0}
+.cn-alvo.on{opacity:1}
+.cn-fim{margin:8px 0 0;font:800 1rem Sora,sans-serif;opacity:0}
+.cn-fim.on{opacity:1}
+.cn-fim small{display:block;font:500 .72rem Inter,sans-serif;color:var(--mut);margin-top:2px}
+.cn-mrow{display:flex;gap:10px;align-items:flex-end;justify-content:space-between}
+.cn-mrow > div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.15}
+.cn-mrow > div.on{opacity:1}
+.cn-mrow small{font:600 .7rem Sora,sans-serif;color:var(--mut);text-align:center}
+.cn-doc{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);height:96px;justify-content:flex-start}
+.cn-doc i{display:block;width:56px;height:6px;border-radius:3px;background:var(--line)}
+.cn-film{flex-direction:row!important;flex-wrap:wrap;justify-content:center;background:#1c1c22;border-radius:6px;padding:8px 6px;border-top:4px dashed #55555f;border-bottom:4px dashed #55555f}
+.cn-film span{width:14px;height:18px;background:#e9e9ee;border-radius:2px;margin:0 2px}
+.cn-film small{flex-basis:100%;color:#cfcfd8}
+.cn-lente b{font-size:2.4rem;line-height:1}
+.cn-lente.on b{filter:drop-shadow(0 0 10px var(--amb))}
+@media (max-width:520px){.cn-cabo{flex-basis:70px}.cn-bx b{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.scan [data-at]{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🗄️ Copia fuera de la red</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 lugares</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Copia fuera de la red</span> <span class="esp">La idea del microfilme de 500 años de Kodak, aplicada a tus archivos</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Un ataque borra de lejos.</span> <span class="l">Sin cable, queda a salvo.</span> <span class="l">Pon la tuya en un cajón.</span></span>
+</h1>
+<p class="lead">Kodak volverá a fabricar microfilme. Según la empresa, esta copia fuera de la red dura 500 años si se revela y se guarda siguiendo las normas de conservación de archivos. En casa, puedes hacer algo parecido con un disco duro externo. Copia tus archivos. El kit verifica que todos se puedan abrir. Luego desconecta el disco y guárdalo. Mientras esté desconectado, ningún ataque por internet puede alcanzarlo.</p>
+</div>
+<figure class="f2"><img alt="Banner con tus datos fuera de la red: un disco duro externo con el cable desconectado en un cajón de metal, junto a un rollo de microfilme" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#video">Ver el video</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Solo necesitas un disco duro externo y un recordatorio al mes.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit no borra nada: guarda cada copia en una carpeta nueva con la fecha.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pasaron 10 de 10 pruebas el 15 de diciembre de 2026. Una confirmó que el kit detecta un archivo dañado.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Disco duro externo negro en un cajón de metal abierto, con el cable USB desconectado, junto a un rollo de microfilme" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres conservar tus fotos, documentos y trabajo aunque un ataque borre todo lo que tienes en tu computadora y en la nube.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>el programa que guarda la copia en una carpeta con la fecha en el disco duro y comprueba, archivo por archivo, que cada copia se abre igual que el original;</li>
+<li>la lista de verificación con lo que debes hacer una sola vez, cada vez que hagas una copia y cada seis meses;</li>
+<li>la instrucción para que tu IA haga la primera copia contigo. Puedes usar Claude Code o Codex, dos asistentes que siempre te piden permiso antes de trabajar con los archivos de tu computadora.</li>
+</ul>
+<p class="mut">Desenchufa el disco duro. Puedes seguir usando la computadora y la nube como siempre. El kit está hecho para Windows, Mac y Linux. Se probó en Linux.</p>
+<h2 style="margin-top:44px">Qué es una copia fuera de la red</h2>
+<p class="sub">Es una copia de tus archivos en un dispositivo que guardas desconectado de la computadora y de internet. Un ataque por internet solo alcanza lo que está conectado. Por ejemplo, hay programas que bloquean tus archivos y te piden dinero para recuperarlos. La copia que guardas en el cajón queda fuera de su alcance. El microfilme se usa así desde hace décadas. En casa, un disco duro desconectado cumple la misma función.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> piensa en el dinero que tienes en el banco y en el que guardas en una caja fuerte en casa. Con una estafa por celular pueden llegar a tu cuenta. Para abrir la caja fuerte tendrían que estar en tu casa. La caja fuerte también podría dañarse en un incendio. Por eso el kit te indica que revises la copia y, si puedes, guardes una segunda en otro lugar.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Celular con fotos familiares, un álbum impreso abierto y un disco duro externo azul" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>Guardas tu vida en fotos</h3>
+<p>Las fotos de tus hijos pequeños, los viajes y los documentos escaneados. Todo está en el celular y en la nube, sin una copia que puedas tener en la mano.</p>
+<p class="usa">Usa la lista de verificación y el programa</p></article>
+<article class="pub"><img alt="Computadora portátil, carpeta de contratos, calculadora y disco duro externo con el cable desconectado" class="quem-img" height="507" loading="lazy" src="../assets/quem-autonomo.jpg" width="760"/>
+<h3>Trabajas por cuenta propia</h3>
+<p>Contratos, facturas, hojas de cálculo y el trabajo de tus clientes en una sola computadora, sin soporte técnico. Si la computadora falla, se detiene el trabajo.</p>
+<p class="usa">Usa el programa y el recordatorio mensual</p></article>
+<article class="pub"><img alt="Estante de oficina con carpetas, un servidor pequeño y un disco duro guardado en una caja de metal" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Estás a cargo de una oficina pequeña</h3>
+<p>Ya tienes una copia de seguridad automática, pero sigue conectada a la misma red. Quieres una copia que siga a salvo si atacan la red.</p>
+<p class="usa">Usa el programa y revisa la copia cada seis meses</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con los pasos para hacer una copia: elige, copia, verifica, desconecta, guarda y repite" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Una copia en el cajón en 5 pasos</h2>
+<p class="sub">Conecta el disco duro, desconéctalo y guárdalo. El programa se encarga de copiar y verificar los archivos.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Elige lo que no puedes perder</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Haz una lista de las carpetas que extrañarías si desaparecieran hoy: fotos, contratos, documentos y trabajos en curso.</p></div>
+<p class="porque"><span>Por qué</span> Copiar todo tarda y llena el disco duro. Lo importante suele caber y se copia rápido.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Conecta el disco duro y copia</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Conecta el disco duro externo a la computadora.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Copia las carpetas a una carpeta nueva del disco duro y pone la fecha en el nombre. También registra la huella digital de cada archivo: un código que se calcula a partir de su contenido y cambia si se modifica hasta el más mínimo detalle.</p></div>
+<p class="porque"><span>Por qué</span> La copia nueva conserva la del mes pasado. Si un archivo ya estaba dañado al hacer la copia de hoy, puedes recuperarlo de la copia anterior.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Verifica que los archivos se abran</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Vuelve a leer cada archivo desde el disco duro y verifica que su huella digital coincida con la que registró. Te dice cuántos coinciden y señala cuáles son distintos o faltan.</p></div>
+<p class="porque"><span>Por qué</span> Para que la copia te sirva, tienes que poder abrirla. Si hay un problema, conviene descubrirlo hoy, antes de que la necesites.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Desconecta el disco duro y guárdalo lejos</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Expulsa el disco duro de forma segura, desconecta el cable y guárdalo en un cajón, en un armario o en casa de alguien de confianza. Elige un lugar alejado del calor y la humedad.</p></div>
+<p class="porque"><span>Por qué</span> Al desconectar el disco duro, la copia queda fuera del alcance de la computadora. Si lo dejas conectado todo el día, la copia queda expuesta a los mismos problemas que los archivos originales.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Repite cada mes</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Pon un recordatorio en el calendario. Cuando llegue el día, vuelve al paso 2.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Guarda en el mismo disco duro un registro de cada copia y te avisa si han pasado más de 30 días desde la última.</p></div>
+<p class="porque"><span>Por qué</span> Cada copia protege los archivos que tenías al hacerla. Lo que crees después quedará protegido con la próxima copia.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 lugares</p>
+<h2>Dónde puedes guardar tu copia y qué puede afectarla en cada lugar</h2>
+<p class="sub">Cada animación muestra el mismo ataque por un camino distinto. La nube y la copia de seguridad automática siguen siendo útiles. La copia del cajón queda intacta.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan cn-lig" data-cena="4" data-ms="900"><div class="ctl"><span>Todo conectado</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn-row">
+<div class="cn-bx" data-at="1"><b>Computadora</b><span class="ok">archivos en orden</span><span class="bad" data-at="2">bloqueado</span></div>
+<div class="cn-fio" data-at="1"></div>
+<div class="cn-bx" data-at="1"><b>Nube</b><span class="ok">sincroniza</span><span class="bad" data-at="3">bloqueado</span></div>
+<div class="cn-fio" data-at="1"></div>
+<div class="cn-bx" data-at="1"><b>Disco conectado</b><span class="ok">copia diaria</span><span class="bad" data-at="3">bloqueado</span></div>
+</div>
+<p class="cn-alvo" data-at="2">⚠ El ataque llega a la computadora por internet</p>
+<p class="cn-fim" data-at="4">Si todo está conectado, todo puede caer.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Lugar 1</p>
+<h3>Copia conectada: nube y copia de seguridad automática</h3>
+<p class="bom">Protege tus archivos si la computadora se descompone o te la roban.</p>
+<p>La copia se hace sola. El problema es que queda conectada todo el tiempo. Si un ataque bloquea o borra archivos en la computadora, también puedes perderlos en la nube y en el disco que dejas conectado.</p>
+<p class="analogia">Como en el día a día: dos llaves en el mismo llavero. Si pierdes el llavero, pierdes las dos.</p>
+<ul class="chips"><li>automática</li><li>siempre conectada</li><li>sigue siendo útil</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-gav" data-cena="5" data-ms="900"><div class="ctl"><span>La copia en el cajón</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn-row">
+<div class="cn-bx"><b>Computadora</b><span class="ok">archivos en orden</span><span class="bad" data-at="4">bloqueado</span></div>
+<div class="cn-cabo"><span class="seta" data-at="1">copiando →</span><span class="corte" data-at="3">✂ desconectado</span></div>
+<div class="cn-bx hd"><b>Disco en el cajón</b><span class="ok" data-at="2">✓ 3 de 3 coinciden</span><span class="salvo" data-at="5">copia del 15 de diciembre intacta</span></div>
+</div>
+<p class="cn-alvo" data-at="4">⚠ El ataque solo alcanza la computadora</p>
+<p class="cn-fim" data-at="5">Si lo desconectas, queda a salvo del ataque.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Lugar 2</p>
+<h3>Disco en el cajón: la copia fuera de la red</h3>
+<p class="bom">Protege tus archivos de los ataques por internet que afectan a los equipos conectados.</p>
+<p>Así funciona el kit. Una vez al mes conectas el disco. El programa copia y verifica los archivos. Luego desconectas el disco. El resto del mes, la copia queda fuera de la red. Un ataque por internet no puede borrarla ni bloquearla.</p>
+<p class="analogia">Como en el día a día: guardas el documento original en una caja fuerte y llevas la copia en el bolso.</p>
+<ul class="chips"><li>una vez al mes</li><li>verificada archivo por archivo</li><li>un disco externo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-mic" data-cena="4" data-ms="900"><div class="ctl"><span>Cómo se guarda un documento en microfilm</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cn-mrow">
+<div class="cn-doc" data-at="1"><i></i><i></i><i></i><i></i><small>documento</small></div>
+<div class="cn-film" data-at="2"><span></span><span></span><span></span><span></span><small>foto diminuta en el rollo</small></div>
+<div class="cn-lente" data-at="3"><b>🔍</b><small>se lee con luz y una lente</small></div>
+</div>
+<p class="cn-fim" data-at="4">500 años*, según Kodak <small>*si se revela y se guarda según las normas de conservación de archivos</small></p>
+</div>
+<div class="jl-txt">
+<p class="num">Lugar 3</p>
+<h3>Microfilm: un archivo que dura siglos</h3>
+<p class="bom">Conserva por generaciones lo que no se puede perder.</p>
+<p>Cada página se convierte en una foto diminuta en un rollo de película. Para leerla basta con luz y una lente. No hacen falta servidores, contraseñas ni actualizaciones. En diciembre de 2026, Kodak anunció que volverá a fabricar la película y que la venderá a partir de 2027. Según la empresa, el microfilm complementa los archivos digitales. El microfilm se usa en archivos especializados. El kit aplica la misma idea en casa.</p>
+<p class="analogia">Como en el día a día: el acta guardada en el registro civil. Nadie la consulta a diario, pero sigue ahí cuando se pierde lo demás.</p>
+<ul class="chips"><li>fuera de la red</li><li>se lee con luz y una lente</li><li>a la venta a partir de 2027</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Copia conectada</th><th>Disco en el cajón</th><th>Microfilm</th></tr></thead>
+<tbody>
+<tr><th>¿Puede afectarlo un ataque por internet?</th><td>sí, mientras esté conectada</td><td>no, mientras esté desconectado</td><td>no, queda fuera de la red</td></tr>
+<tr><th>Cuánto dura</th><td>mientras funcione el servicio o el disco</td><td>unos años. Por eso se verifica la copia.</td><td>500 años, según Kodak, si se guarda según las normas de conservación de archivos</td></tr>
+<tr><th>Quién hace la copia</th><td>se hace automáticamente</td><td>Tú, una vez al mes, con el programa</td><td>una empresa especializada</td></tr>
+<tr><th>Qué la puede dañar</th><td>el mismo ataque que afecta a la computadora</td><td>el fuego, el agua, las caídas y el paso del tiempo</td><td>el fuego, el agua y las condiciones de almacenamiento que no cumplen las normas de conservación de archivos</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de confiar en el cajón</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿De verdad nadie puede hackear un disco duro guardado en el cajón?</h3>
+<p class="sub">A distancia, no. Un disco duro desconectado no recibe nada por internet. Pero decir que es «imposible de hackear» es exagerar. El cajón te protege de un tipo de pérdida, no de todos.</p>
+<div class="duas">
+<div class="bloco">
+<h3>De qué te protege el cajón</h3>
+<ul class="lista sim">
+<li><div><strong>Programas que secuestran archivos</strong><span>bloquean los archivos de los discos conectados. Si el disco duro está desconectado, queda a salvo.</span></div></li>
+<li><div><strong>Cuenta hackeada o eliminada</strong><span>quien entra en tu nube no puede acceder al disco duro del cajón.</span></div></li>
+<li><div><strong>Borraste algo por accidente</strong><span>la sincronización lo borra en ambos lugares. La copia del cajón no se sincroniza.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>De qué no te protege el cajón</h3>
+<ul class="lista">
+<li><div><strong>Incendios, agua, caídas o robo del disco duro</strong><span>por eso conviene guardar una segunda copia en otro lugar, si puedes.</span></div></li>
+<li><div><strong>Ataques mientras el disco duro está conectado</strong><span>si tu computadora ya sufrió un ataque cuando haces la copia, la copia nueva puede quedar dañada. La del mes pasado sigue ahí porque el kit nunca borra la copia anterior.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> piensa en la caja fuerte de tu casa. Un ladrón no puede abrirla por internet, pero una inundación puede dañar lo que guardas adentro.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Ya uso la nube. ¿Necesito esto?</h3>
+<p class="sub">Puedes seguir usando la nube. El kit no borra nada de ella. La diferencia es que la nube está conectada a tu computadora todo el tiempo. El disco duro del cajón se guarda desconectado.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que hace bien la nube</h3>
+<p>Hace copias automáticamente, las guarda lejos de tu casa y te permite recuperar tus archivos si tu computadora se descompone o te la roban. Algunos servicios guardan versiones anteriores por un tiempo. Revisa cómo funciona el tuyo.</p>
+</div>
+<div class="bloco">
+<h3>Lo que aporta el cajón</h3>
+<p>La copia no depende de una contraseña, una cuenta ni internet. Como está desconectada, los problemas con tu computadora o tu cuenta no pueden afectarla.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el seguro del auto y la llanta de repuesto. Tienes los dos porque cada uno resuelve un problema distinto.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Mi disco duro también dura los 500 años del microfilme?</h3>
+<p class="sub">No. Kodak dice que su microfilme dura 500 años si se revela y se guarda según las normas de conservación, con temperatura y humedad controladas. Un disco duro dura años, no siglos.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que te sirve de esa idea</h3>
+<p>Guarda una segunda copia que no dependa de la red y comprueba que puedes abrirla.</p>
+</div>
+<div class="bloco">
+<h3>Cómo cuidar tu copia con el tiempo</h3>
+<p>Cada seis meses, verifica la copia más antigua. Si la verificación detecta algún archivo distinto, vuelve a hacer la copia en un disco duro en buen estado.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la llanta de repuesto. Está ahí, pero de vez en cuando hay que revisar la presión.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub"><strong>¿Quieres hacerlo sin el programa?</strong> Puedes seguir la lista del kit y arrastrar las carpetas a mano. El programa solo revisa la copia por ti.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un disco duro externo (o una memoria USB de gran capacidad) solo para esto.</strong><span>Debe tener espacio para las carpetas que elegiste. Usa uno distinto del que usas para la copia de seguridad automática.</span></div></li>
+<li><div><strong>Una computadora con Windows, Mac o Linux.</strong><span>El programa necesita una herramienta gratuita que casi siempre viene instalada. Si falta, tu IA lo comprueba y la instala con tu permiso. Probado en Linux el 15 de diciembre de 2026.</span></div></li>
+<li><div><strong>Claude Code o Codex para hacerlo más fácil.</strong><span>Son herramientas de IA que pueden trabajar con archivos y ejecutar programas en tu computadora. Siempre te piden permiso. Puedes usar cualquiera con su suscripción.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Que la copia dure siglos.</strong><span>Los discos duros se dañan con el tiempo. Por eso hay que revisar la copia cada seis meses.</span></div></li>
+<li><div><strong>Proteger tu copia del fuego, el agua o el robo.</strong><span>Para eso necesitas una segunda copia guardada en otro lugar.</span></div></li>
+<li><div><strong>Hacerlo todo por su cuenta.</strong><span>Te toca conectar, desconectar y guardar el disco duro. Si lo dejas conectado, se convierte en una copia de seguridad común.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Conecta el disco duro externo y abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción. La IA lee el kit, te pregunta qué carpetas quieres respaldar y te muestra cuánto espacio ocupará la copia antes de hacerla.</p></li>
+<li><p>Di que sí. La IA hace la copia, te muestra el resultado de la verificación y te recuerda que desconectes el disco y programes un recordatorio mensual.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/copia-fora-da-rede (el README, kit/CHECKLIST.md y kit/copia_gaveta.py) y explícame con palabras sencillas qué hace y qué no hace. No instales, copies ni borres nada hasta que te diga que sí. Después, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Pregúntame qué carpetas no puedo perder y cuál es el disco duro externo. Primero simula la copia con --simular y muéstrame cuántos archivos se copiarán y cuánto espacio ocuparán. Cuando te diga que sí, haz la copia y muéstrame el resultado de la verificación. Al final, recuérdame que expulse y desconecte el disco y ayúdame a programar un recordatorio mensual en mi calendario. Nunca borres nada de la computadora ni del disco externo.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres saber cómo funciona sin instalar nada?</h3><p class="mut">Lee la <a href="https://github.com/inematds/copia-fora-da-rede/blob/main/kit/CHECKLIST.md" target="_blank" rel="noopener">lista de verificación</a> y haz la copia a mano. Copia las carpetas a una carpeta con la fecha. Abre tres archivos en el disco externo. Luego desconéctalo y guárdalo.</p></div>
+<div class="bloco"><h3>¿Dónde descargar el kit?</h3><p class="mut">No necesitas un instalador. El kit incluye un programa pequeño y una lista de verificación. Lo encuentras en <a href="https://github.com/inematds/copia-fora-da-rede" target="_blank" rel="noopener">github.com/inematds/copia-fora-da-rede</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">En el <a href="https://github.com/inematds/copia-fora-da-rede/blob/main/README.es.md" target="_blank" rel="noopener">README</a> encontrarás los comandos y los archivos, con instrucciones paso a paso que indican quién hace cada tarea.</p></div>
+</div>
+</div></div></section>
+
+<section id="video"><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>¿Prefieres verlo? Kodak, el microfilme y cómo hacer tu copia en un minuto</h2>
+<div class="videos">
+<figure class="short"><a href="https://www.youtube.com/shorts/qdhqH1GnvIg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/qdhqH1GnvIg/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qdhqH1GnvIg/hqdefault.jpg'" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="vh">Ver el video corto en YouTube</span></a><figcaption>Kodak volverá al microfilme. Así puedes hacer tu propia copia en casa sin conexión a internet</figcaption></figure>
+</div>
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Qué confirmaron las pruebas y qué dice el anuncio</h2>
+<div class="numeros">
+<div class="numero"><b>10 de 10</b><span>pruebas automáticas del kit superadas el 15 de diciembre de 2026: copiar y verificar, conservar la copia anterior, simular sin guardar, detectar un disco duro apagado, un destino incorrecto, un archivo dañado o faltante y avisar si una copia está atrasada.</span></div>
+<div class="numero"><b>500 años</b><span>es lo que dura el microfilme según Kodak, si se revela y se guarda siguiendo las normas de conservación de archivos.</span></div>
+<div class="numero"><b>2027</b><span>es el año en que empieza la venta del nuevo microfilme, según el anuncio de diciembre de 2026.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Las cifras de Kodak son las que publicó la empresa. Las pruebas están en el kit.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Tu IA ejecuta el programa por ti siguiendo la instrucción de arriba. También puedes hacerlo todo a mano con la lista de pasos.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. El gasto es el disco duro externo. Si usas la IA para ejecutar el programa, lo hace con tu suscripción a Claude o Codex.</p></details>
+<details><summary>¿Qué disco duro compro?</summary><p>Cualquier disco duro externo o memoria USB que tenga espacio para las carpetas que elegiste. Lo ideal es que sobre espacio para guardar varias copias con fecha. El kit te avisa antes de copiar si falta espacio.</p></details>
+<details><summary>¿El programa borra algo?</summary><p>No. Solo lee los archivos de la computadora y crea carpetas nuevas en el disco duro. Las copias anteriores se conservan y puedes decidir cuándo borrarlas.</p></details>
+<details><summary>¿Cada cuánto hago una copia?</summary><p>Una vez al mes suele bastar. Si tu trabajo cambia mucho, haz una copia por semana. El programa te avisa si han pasado más de 30 días desde la última copia exitosa.</p></details>
+<details><summary>¿Puedo dejar el disco duro siempre conectado?</summary><p>Puedes, pero entonces tu copia queda expuesta al mismo ataque que afecte a la computadora. Lo que protege esta copia es mantener el disco duro desconectado.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Si hoy perdieras todo, ¿qué extrañarías más?</h2>
+<p>El kit Copia sin conexión es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/copia-fora-da-rede/blob/main/kit/CHECKLIST.md" target="_blank" rel="noopener">Lista de verificación</a><a href="https://github.com/inematds/copia-fora-da-rede#o-processo-do-início-ao-fim" target="_blank" rel="noopener">El proceso de principio a fin</a><a href="https://github.com/inematds/copia-fora-da-rede" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Copia fuera de la red · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/copia-fora-da-rede" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='copia-fora-da-rede-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Um kit gratuito para você guardar uma cópia dos seus arquivos fora da rede: nu
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/copia-fora-da-rede/guia/**
 
-🎬 Vídeo: [A Kodak vai voltar ao microfilme: o hacker não alcança essa cópia](https://www.youtube.com/watch?v=qdhqH1GnvIg)
+🎬 Vídeo curto: [A Kodak vai voltar ao microfilme, e a sua cópia fora da rede](https://www.youtube.com/watch?v=qdhqH1GnvIg)
 
 ## O que tem no kit
 
