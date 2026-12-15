@@ -1,0 +1,4 @@
+logs/
+guia/assets/raw/
+__pycache__/
+*.pyc
