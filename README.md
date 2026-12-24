@@ -37,6 +37,23 @@ Leia o repositório https://github.com/inematds/copia-fora-da-rede (o README, o 
 - **Proteger de fogo, água ou roubo do HD.** Só uma segunda cópia em outro endereço cobre isso.
 - **Ser impossível de hackear.** Fora da rede, ninguém apaga à distância. Mas se o computador já estiver atacado na hora da cópia, a cópia nova pode vir estragada; por isso o kit nunca apaga as cópias antigas.
 
+## O que vem no kit
+
+Este kit serve para você ter uma cópia conferida das suas fotos, documentos e trabalho num HD desligado, que um ataque pela internet não alcança. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Cópia com data e conferência](kit/copia_gaveta.py)**: copia a pasta escolhida para o HD, sem apagar as cópias antigas, e confere se cada arquivo ficou igual ao original.
+- **[Simulação antes de copiar](kit/copia_gaveta.py)**: mostra quantos arquivos iriam para o HD, quanto ocupam e quanto espaço está livre, sem gravar nada.
+- **[Conferência de cópia antiga](kit/copia_gaveta.py)**: relê uma cópia feita pelo programa e lista os arquivos que mudaram ou sumiram desde o dia em que ela foi feita.
+- **[Aviso de cópia atrasada](kit/copia_gaveta.py)**: mostra, quando você consulta com o HD ligado, a data da última cópia boa e avisa se já passou de 30 dias.
+- **[Checklist da cópia](kit/CHECKLIST.md)**: lista o que fazer uma vez, a cada cópia e a cada seis meses; dá para copiar à mão, sem o programa.
+- **[Pedido para a sua IA](kit/PEDIDO-PARA-IA.md)**: orienta o Claude Code ou o Codex a perguntar as pastas, simular, copiar com o seu sim e não apagar nada.
+
+**O que vem junto**
+
+- **[Testes automáticos](tests/test_copia_gaveta.py)**: confere, com arquivos de mentira, se o programa copia, preserva a cópia antiga e acha arquivo estragado ou faltando.
+
 ---
 
 ## Instalação técnica

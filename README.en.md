@@ -16,6 +16,8 @@ Full guide and step-by-step instructions at **https://inematds.github.io/copia-f
 
 ## What’s in the kit
 
+This kit helps you keep a verified copy of your photos, documents, and work on an unplugged external hard drive, out of reach of internet attacks.
+
 | File | Purpose |
 |---|---|
 | [`kit/copia_gaveta.py`](kit/copia_gaveta.py) | Copies files to a dated folder on the drive, verifies them using SHA-256 hashes, and tells you when the last backup is out of date |

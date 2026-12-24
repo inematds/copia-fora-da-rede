@@ -16,6 +16,8 @@ Guía completa (página de presentación y pasos detallados) en **https://inemat
 
 ## Qué incluye el kit
 
+Este kit te ayuda a guardar una copia verificada de tus fotos, documentos y trabajo en un disco duro desconectado para que los ataques por internet no la alcancen.
+
 | Archivo | Para qué sirve |
 |---|---|
 | [`kit/copia_gaveta.py`](kit/copia_gaveta.py) | Copia los archivos al disco en una carpeta con la fecha, los verifica mediante su huella digital (SHA-256) y avisa cuando toca renovar la última copia. |
