@@ -14,6 +14,13 @@ Full guide and step-by-step instructions at **https://inematds.github.io/copia-f
 
 🎬 Short video: [Kodak is going back to microfilm, and your offline copy](https://www.youtube.com/watch?v=qdhqH1GnvIg)
 
+## How much it costs
+
+The guide and the kit are free, and the copy program doesn't charge per use. You need an external hard drive just for this; check the price at the store. The AI is optional: if you want its help, you'll use your Claude Code or Codex subscription. Check the price on the official website.
+
+- **🧠 AI:** If you want, it explains the kit, asks which folders to copy, runs the program with your permission, and helps with the reminder. This uses your plan's limit.
+- **⚙️ Software, no AI:** It runs a simulation, copies to the hard drive, checks each file, and warns you if the copy is overdue. It runs on your computer, without using AI.
+
 ## What’s in the kit
 
 This kit helps you keep a verified copy of your photos, documents, and work on an unplugged external hard drive, out of reach of internet attacks.

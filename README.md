@@ -37,6 +37,13 @@ Leia o repositório https://github.com/inematds/copia-fora-da-rede (o README, o 
 - **Proteger de fogo, água ou roubo do HD.** Só uma segunda cópia em outro endereço cobre isso.
 - **Ser impossível de hackear.** Fora da rede, ninguém apaga à distância. Mas se o computador já estiver atacado na hora da cópia, a cópia nova pode vir estragada; por isso o kit nunca apaga as cópias antigas.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o programa de cópia não cobra por uso. Você precisa ter um HD externo só para isso; confira o preço na loja. A IA é opcional: se quiser a ajuda dela, usa a sua assinatura do Claude Code ou do Codex. Confira o preço no site oficial.
+
+- **🧠 IA:** Se você quiser, explica o kit, pergunta quais pastas copiar, roda o programa com o seu sim e ajuda no lembrete. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Simula, copia para o HD, confere cada arquivo e avisa se a cópia está atrasada. Roda no seu computador, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você ter uma cópia conferida das suas fotos, documentos e trabalho num HD desligado, que um ataque pela internet não alcança. Para isso, você recebe:

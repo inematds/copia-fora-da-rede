@@ -14,6 +14,13 @@ Guía completa (página de presentación y pasos detallados) en **https://inemat
 
 🎬 Video corto: [Kodak vuelve al microfilme, y tu copia fuera de la red](https://www.youtube.com/watch?v=qdhqH1GnvIg)
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el programa de copia no cobra por uso. Necesitas tener un disco duro externo solo para esto; revisa el precio en la tienda. La IA es opcional: si quieres su ayuda, usas tu suscripción de Claude Code o de Codex. Revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Si quieres, explica el kit, pregunta qué carpetas copiar, ejecuta el programa con tu permiso y ayuda con el recordatorio. Esto gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Simula, copia al disco duro, comprueba cada archivo y avisa si la copia está atrasada. Se ejecuta en tu computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a guardar una copia verificada de tus fotos, documentos y trabajo en un disco duro desconectado para que los ataques por internet no la alcancen.
